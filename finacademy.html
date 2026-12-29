@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="FinAcademy — Azərbaycan dilində interaktiv maliyyə və investisiya akademiyası. Terminlər, düsturlar, qısaltmalar və kalkulyatorlar.">
+    <title>FinAcademy — Maliyyə və İnvestisiya Akademiyası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            bg: '#F7F5FA',
+                            card: '#FFFFFF',
+                            primary: '#493078',
+                            primaryDark: '#2E1A47',
+                            lavender: '#B9A6D9',
+                            lavenderSoft: '#EFEAF6',
+                            gold: '#C6A96B',
+                            text: '#24212B',
+                            muted: '#6B6578',
+                            darkBg: '#16131D',
+                            darkCard: '#201B29',
+                            darkBorder: '#312A3E',
+                            darkText: '#EDEAF3',
+                            darkMuted: '#A59EB3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D6CBE8; border-radius: 999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #3D344D; }
+        .formula-box { font-family: 'Georgia', serif; letter-spacing: 0.02em; }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text dark:bg-brand-darkBg dark:text-brand-darkText antialiased min-h-screen flex">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-brand-card dark:bg-brand-darkCard border-r border-purple-100 dark:border-brand-darkBorder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+        <!-- Brand Header -->
+        <div class="p-6 flex items-center justify-between border-b border-purple-50 dark:border-brand-darkBorder">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-brand-primary dark:bg-purple-700 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-brand-primaryDark dark:text-white leading-tight">FinAcademy</h1>
+                    <p class="text-[11px] text-brand-muted dark:text-brand-darkMuted">Maliyyə & İnvestisiya</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-brand-muted hover:bg-purple-50 dark:hover:bg-brand-darkBorder">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Nav Links -->
+        <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+            <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                Əsas Səhifə
+            </button>
+            <button onclick="navigate('curriculum')" data-nav="curriculum" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                Dərslər
+            </button>
+            <button onclick="navigate('glossary')" data-nav="glossary" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                Lüğət
+            </button>
+            <button onclick="navigate('abbreviations')" data-nav="abbreviations" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                Qısaltmalar
+            </button>
+            <button onclick="navigate('formulas')" data-nav="formulas" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.871 4A17.926 17.926 0 003 12c0 2.874.673 5.59 1.871 8m14.13 0a17.926 17.926 0 001.87-8c0-2.874-.673-5.59-1.87-8M9 9h1.246a1 1 0 01.961.725l1.586 5.55a1 1 0 00.961.725H15m1-7h-.08a2 2 0 00-1.519.698L9.6 15.302A2 2 0 018.08 16H8"/></svg>
+                Düsturlar
+            </button>
+            <button onclick="navigate('calculators')" data-nav="calculators" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                Kalkulyatorlar
+            </button>
+            <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Bilik Yoxlaması
+            </button>
+
+            <!-- Mini Progress Widget -->
+            <div class="mt-6 pt-5 border-t border-purple-50 dark:border-brand-darkBorder px-2">
+                <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="font-medium text-brand-muted dark:text-brand-darkMuted">Ümumi İrəliləyiş</span>
+                    <span id="sidebarProgressPct" class="font-semibold text-brand-primary dark:text-purple-300">0%</span>
+                </div>
+                <div class="w-full bg-brand-lavenderSoft dark:bg-brand-darkBorder rounded-full h-2 overflow-hidden">
+                    <div id="sidebarProgressBar" class="bg-brand-primary dark:bg-purple-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Theme Toggle Footer -->
+        <div class="p-4 border-t border-purple-50 dark:border-brand-darkBorder">
+            <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-bg dark:bg-brand-darkBg text-sm font-medium text-brand-text dark:text-brand-darkText hover:opacity-90 transition">
+                <span class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-brand-gold hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-4 h-4 text-brand-primary block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <span id="themeLabel">Gecə rejimi</span>
+                </span>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-brand-lavenderSoft dark:bg-brand-darkBorder text-brand-primary dark:text-purple-200">Rahat</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Mobile Top Header -->
+        <header class="lg:hidden sticky top-0 z-30 bg-brand-card/90 dark:bg-brand-darkCard/90 backdrop-blur border-b border-purple-100 dark:border-brand-darkBorder px-4 py-3 flex items-center justify-between">
+            <button onclick="toggleSidebar()" class="p-2 -ml-2 rounded-lg text-brand-text dark:text-brand-darkText hover:bg-purple-50 dark:hover:bg-brand-darkBorder">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <span class="font-bold text-brand-primaryDark dark:text-white">FinAcademy</span>
+            <button onclick="toggleTheme()" class="p-2 -mr-2 rounded-lg text-brand-muted dark:text-brand-darkMuted">
+                <svg class="w-5 h-5 hidden dark:block text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg class="w-5 h-5 block dark:hidden text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+        </header>
+
+        <!-- Dynamic View Container -->
+        <main id="app" class="flex-1 p-4 sm:p-6 lg:p-10 max-w-6xl w-full mx-auto"></main>
+    </div>
+
+    <!-- Custom Toast Message Box -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-primaryDark text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <svg class="w-5 h-5 text-brand-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toastMsg">Bildiriş</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DƏRSLƏR (curriculumData)
+        // ==========================================
+        const curriculumData = [
+            {
+                number: 'MODUL 1',
+                title: 'Pulun Zaman Dəyəri və Əsaslar',
+                description: 'İnflyasiya, mürəkkəb faiz və bugünkü/gələcək dəyər anlayışları.',
+                lessons: [
+                    { id: 'm1-l1', title: 'Pulun Zaman Dəyəri (TVM) nədir?', readTime: '5 dəq oxu', source: 'CFA Institute Level I', content: '<p class="mb-3">Bu gün əlinizdə olan 100 AZN, 1 il sonra alacağınız 100 AZN-dən daha dəyərlidir. Buna <strong>Pulun Zaman Dəyəri</strong> deyilir.</p><p>Bunun üç əsas səbəbi var: inflyasiya, alternativ gəlir imkanı (faiz/investisiya) və risk.</p>' },
+                    { id: 'm1-l2', title: 'Mürəkkəb Faizin Gücü', readTime: '6 dəq oxu', source: 'Bencamin Qrem — Ağıllı İnvestor', content: '<p class="mb-3">Mürəkkəb faiz (Compound Interest) qazanılan faizin yenidən əsas məbləğə əlavə olunaraq növbəti dövrdə faiz gətirməsidir.</p><p>72 Qaydasına görə, pulunuzun ikiqat artma müddətini tapmaq üçün 72-ni illik faiz dərəcəsinə bölmək kifayətdir.</p>' }
+                ]
+            },
+            {
+                number: 'MODUL 2',
+                title: 'Maliyyə Hesabatlarının Təhlili',
+                description: 'Balans hesabatı, mənfəət-zərər və pul vəsaitlərinin hərəkəti.',
+                lessons: [
+                    { id: 'm2-l1', title: 'Balans Hesabatı (Balance Sheet)', readTime: '7 dəq oxu', source: 'Asvat Damodaran — Corporate Finance', content: '<p class="mb-3">Balans hesabatı şirkətin müəyyən bir tarixdəki maliyyə vəziyyətini göstərir.</p><p>Əsas bərabərlik: <strong>Aktivlər = Öhdəliklər + Şəxsi Kapital</strong>.</p>' },
+                    { id: 'm2-l2', title: 'Mənfəət və Zərər Hesabatı (P&L)', readTime: '6 dəq oxu', source: 'CFA Institute Level I', content: '<p class="mb-3">P&L hesabatı müəyyən dövr ərzində şirkətin gəlirlərini, xərclərini və xalis mənfəətini əks etdirir.</p><p>Əsas pillələr: Gəlir → Ümumi Mənfəət → EBITDA → EBIT → Xalis Mənfəət.</p>' }
+                ]
+            },
+            {
+                number: 'MODUL 3',
+                title: 'İnvestisiya Alətləri',
+                description: 'Səhmlər, istiqrazlar, ETF-lər və diversifikasiya.',
+                lessons: [
+                    { id: 'm3-l1', title: 'Səhmlər və Dividendlər', readTime: '6 dəq oxu', source: 'Bencamin Qrem', content: '<p>Səhm şirkətin kapitalında pay sahibi olmağınızı təsdiq edən qiymətli kağızdır. Səhmdarlar qiymət artımından və dividend ödənişlərindən qazanc əldə edirlər.</p>' },
+                    { id: 'm3-l2', title: 'İstiqrazlar və ETF-lər', readTime: '6 dəq oxu', source: 'John Bogle — Common Sense Investing', content: '<p>İstiqraz borc qiymətli kağızıdır, ETF isə birjada ticarət olunan və bir çox aktivi özündə birləşdirən səbət fonddur.</p>' }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. LÜĞƏT (glossaryData)
+        // ==========================================
+        const glossaryData = [
+            { term: 'Aktiv', en: 'Asset', cat: 'Əsaslar', def: 'Gələcəkdə iqtisadi fayda gətirməsi gözlənilən hər hansı resurs (nağd pul, əmlak, səhm və s.).' },
+            { term: 'Öhdəlik', en: 'Liability', cat: 'Əsaslar', def: 'Şirkətin və ya şəxsin digər tərəflərə olan borcları və maliyyə öhdəlikləri.' },
+            { term: 'Kapital', en: 'Equity', cat: 'Əsaslar', def: 'Aktivlərdən öhdəliklər çıxıldıqdan sonra qalan xalis dəyər.' },
+            { term: 'Likvidlik', en: 'Liquidity', cat: 'Əsaslar', def: 'Aktivin dəyərini itirmədən tez bir zamanda nağd pula çevrilə bilmə qabiliyyəti.' },
+            { term: 'İnflyasiya', en: 'Inflation', cat: 'Makro', def: 'Mal və xidmətlərin ümumi qiymət səviyyəsinin zamanla artması və pulun alıcılıq qabiliyyətinin düşməsi.' },
+            { term: 'Diversifikasiya', en: 'Diversification', cat: 'Portfel', def: 'Riski azaltmaq məqsədilə investisiyaların müxtəlif aktivlər və sektorlar arasında bölüşdürülməsi.' },
+            { term: 'Dividend', en: 'Dividend', cat: 'Səhmlər', def: 'Şirkətin xalis mənfəətinin bir hissəsinin səhmdarlara nağd və ya səhm şəklində ödənilməsi.' },
+            { term: 'Hedcinq', en: 'Hedging', cat: 'Risk', def: 'Qiymət dəyişmələrindən yarana biləcək itkilərdən qorunmaq üçün əks mövqe açmaq strategiyası.' },
+            { term: 'Opsion', en: 'Option', cat: 'Derivativlər', def: 'Müəyyən tarixə qədər aktivi əvvəlcədən razılaşdırılmış qiymətlə almaq (Call) və ya satmaq (Put) hüququ verən müqavilə.' },
+            { term: 'Fyuçers', en: 'Futures', cat: 'Derivativlər', def: 'Birjada ticarət olunan və gələcək tarixdə aktivi müəyyən qiymətə almaq/satmaq öhdəliyi yaradan müqavilə.' },
+            { term: 'Beta (β)', en: 'Beta', cat: 'Risk', def: 'Aktivin ümumi bazar hərəkətlərinə qarşı həssaslıq ölçüsü.' },
+            { term: 'Volatillik', en: 'Volatility', cat: 'Risk', def: 'Aktivin qiymətinin müəyyən dövrdə nə qədər sürətlə və geniş diapazonda dəyişdiyini göstərən ölçü.' }
+        ];
+
+        // ==========================================
+        // 3. QISALTMALAR (abbreviationsData)
+        // ==========================================
+        const abbreviationsData = [
+            { abbr: 'ROI', full: 'Return on Investment', desc: 'İnvestisiyanın gəlirlilik dərəcəsi.', ex: '10,000 AZN qoyub 12,000 AZN götürsəniz ROI = 20%.' },
+            { abbr: 'ROE', full: 'Return on Equity', desc: 'Şəxsi kapitalın gəlirliliyi.', ex: 'Xalis mənfəət 50,000 AZN, kapital 250,000 AZN → ROE = 20%.' },
+            { abbr: 'ROA', full: 'Return on Assets', desc: 'Aktivlərin gəlirliliyi.', ex: 'Xalis mənfəət / Ümumi aktivlər.' },
+            { abbr: 'EBITDA', full: 'Earnings Before Interest, Taxes, Depreciation & Amortization', desc: 'Faiz, vergi və amortizasiyadan əvvəlki əməliyyat mənfəəti.', ex: 'Şirkətlərin əməliyyat gücünü müqayisə etmək üçün istifadə olunur.' },
+            { abbr: 'EPS', full: 'Earnings Per Share', desc: 'Bir səhmə düşən xalis mənfəət.', ex: 'Xalis mənfəət 1M, səhm sayı 1M → EPS = 1 AZN.' },
+            { abbr: 'P/E', full: 'Price to Earnings Ratio', desc: 'Səhm qiymətinin bir səhmə düşən mənfəətə nisbəti.', ex: 'Qiymət 20 AZN, EPS 2 AZN → P/E = 10x.' },
+            { abbr: 'WACC', full: 'Weighted Average Cost of Capital', desc: 'Kapitalın orta çəkili dəyəri.', ex: 'DCF modelində diskont dərəcəsi kimi istifadə edilir.' },
+            { abbr: 'CAGR', full: 'Compound Annual Growth Rate', desc: 'Mürəkkəb illik artım tempi.', ex: '3 ildə 100-dən 133.1-ə artım → CAGR = 10%.' },
+            { abbr: 'CAPM', full: 'Capital Asset Pricing Model', desc: 'Kapital aktivlərinin qiymətləndirilməsi modeli.', ex: 'Riskə uyğun tələb olunan gəlirliliyi hesablayır.' }
+        ];
+
+        // ==========================================
+        // 4. DÜSTURLAR (formulasData)
+        // ==========================================
+        const formulasData = [
+            {
+                cat: 'Gəlirlilik',
+                name: 'ROI (İnvestisiya Gəlirliliyi)',
+                formula: 'ROI = ((Son Dəyər − İlkin Dəyər) / İlkin Dəyər) × 100%',
+                desc: 'İnvestisiyadan əldə edilən xalis faiz gəlirini göstərir.',
+                vars: [['Son Dəyər', 'İnvestisiyanın son satış və ya cari dəyəri'], ['İlkin Dəyər', 'İnvestisiyaya qoyulan ilkin məbləğ']]
+            },
+            {
+                cat: 'Gəlirlilik',
+                name: 'ROE (Kapitalın Gəlirliliyi)',
+                formula: 'ROE = Xalis Mənfəət / Şəxsi Kapital',
+                desc: 'Səhmdarların qoyduğu hər 1 AZN kapitalın nə qədər mənfəət gətirdiyini ölçür.',
+                vars: [['Xalis Mənfəət', 'Vergi və xərclərdən sonra qalan mənfəət'], ['Şəxsi Kapital', 'Aktivlər minus öhdəliklər']]
+            },
+            {
+                cat: 'Risk & Portfel',
+                name: 'Şarp Əmsalı (Sharpe)',
+                formula: 'S = (Rp − Rf) / σp',
+                desc: 'Hər vahid riskə düşən əlavə gəliri ölçür.',
+                vars: [['Rp', 'Portfelin gözlənilən və ya faktiki gəlirliliyi'], ['Rf', 'Risksiz faiz dərəcəsi (dövlət istiqrazı)'], ['σp', 'Portfel gəlirliliyinin standart kənarlaşması (risk)']]
+            },
+            {
+                cat: 'Risk & Portfel',
+                name: 'Alfa (Jensen)',
+                formula: 'α = Rp − [Rf + β(Rm − Rf)]',
+                desc: 'Bazar riskindən artıq qazanılmış gəliri göstərir.',
+                vars: [['Rp', 'Portfelin faktiki gəlirliliyi'], ['Rf', 'Risksiz faiz dərəcəsi'], ['β', 'Portfelin bazar betası'], ['Rm', 'Bazarın ümumi gəlirliliyi']]
+            },
+            {
+                cat: 'Pulun Zaman Dəyəri',
+                name: 'Mürəkkəb Faiz (FV)',
+                formula: 'FV = PV × (1 + r)ⁿ',
+                desc: 'Bugünkü məbləğin müəyyən faiz və müddətdən sonra alacağı dəyər.',
+                vars: [['FV', 'Gələcək dəyər (Future Value)'], ['PV', 'Bugünkü dəyər (Present Value)'], ['r', 'Dövrü faiz dərəcəsi'], ['n', 'Dövrlərin (illərin) sayı']]
+            },
+            {
+                cat: 'Dəyərləndirmə',
+                name: 'P/E Əmsalı',
+                formula: 'P/E = Səhm Qiyməti / EPS',
+                desc: 'İnvestorun şirkətin 1 AZN mənfəəti üçün neçə AZN ödədiyini göstərir.',
+                vars: [['EPS', 'Bir səhmə düşən xalis mənfəət']]
+            },
+            {
+                cat: 'Likvidlik & Borc',
+                name: 'Cari Likvidlik (Current Ratio)',
+                formula: 'CR = Cari Aktivlər / Cari Öhdəliklər',
+                desc: 'Şirkətin qısamüddətli borclarını ödəmə qabiliyyəti.',
+                vars: [['Cari Aktivlər', '1 il ərzində pula çevrilə bilən aktivlər'], ['Cari Öhdəliklər', '1 il ərzində ödənilməli borclar']]
+            },
+            {
+                cat: 'İstiqrazlar',
+                name: 'Cari Gəlirlilik (Current Yield)',
+                formula: 'CY = İllik Kupon / Bazar Qiyməti',
+                desc: 'İstiqrazın cari bazar qiymətinə nisbətən illik kupon gəliri.',
+                vars: [['İllik Kupon', 'İstiqrazın ildə ödədiyi faiz məbləği'], ['Bazar Qiyməti', 'İstiqrazın cari ticarət qiyməti']]
+            }
+        ];
+
+        // ==========================================
+        // 5. BİLİK YOXLAMASI (quizData)
+        // ==========================================
+        const quizData = [
+            {
+                q: '72 Qaydasına görə, illik 9% gəlirliliklə pulunuz təxminən neçə ilə ikiqat artar?',
+                options: ['6 il', '8 il', '9 il', '12 il'],
+                answer: 1,
+                exp: '72 / 9 = 8 il. Bu qayda mürəkkəb faizin sürətli qiymətləndirilməsi üçün istifadə olunur.'
+            },
+            {
+                q: 'Şarp əmsalı (Sharpe Ratio) nəyi ölçür?',
+                options: ['Şirkətin borc yükünü', 'Hər vahid riskə düşən əlavə gəliri', 'Dividend faizini', 'İnflyasiya dərəcəsini'],
+                answer: 1,
+                exp: 'Şarp əmsalı = (Rp − Rf) / σp, yəni risksiz gəlirdən artıq qazanılan gəlirin riskə nisbətidir.'
+            },
+            {
+                q: 'Balans hesabatının əsas bərabərliyi hansıdır?',
+                options: ['Aktivlər = Öhdəliklər + Şəxsi Kapital', 'Gəlir − Xərc = Mənfəət', 'P/E = Qiymət / EPS', 'ROE = Mənfəət / Aktiv'],
+                answer: 0,
+                exp: 'Balans hesabatı hər zaman Aktivlər = Öhdəliklər + Şəxsi Kapital prinsipinə əsaslanır.'
+            }
+        ];
+
+        // ==========================================
+        // 6. STATE & NAVİQASİYA (+ TƏHLÜKƏSİZLİK)
+        // ==========================================
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+            } catch (e) {
+                // Gizli rejim və ya yaddaş limiti zamanı çökmənin qarşısını alır
+            }
+        }
+
+        let completedLessons = safeGetStorage('fin_completed_v2', []);
+        if (!Array.isArray(completedLessons)) completedLessons = [];
+        let quizState = { index: 0, score: 0, answered: false, finished: false };
+        let activeFormulaCat = 'Hamısı';
+
+        function totalLessonsCount() {
+            return curriculumData.reduce((sum, m) => sum + m.lessons.length, 0);
+        }
+
+        function updateProgressUI() {
+            const total = totalLessonsCount();
+            const pct = total ? Math.round((completedLessons.length / total) * 100) : 0;
+            const bar = document.getElementById('sidebarProgressBar');
+            const label = document.getElementById('sidebarProgressPct');
+            if (bar) bar.style.width = `${pct}%`;
+            if (label) label.textContent = `${pct}%`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            safeSetStorage('fin_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeLabel').textContent = isDark ? 'Gündüz rejimi' : 'Gecə rejimi';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+        }
+
+        function navigate(view, lessonId = null) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === view || (view === 'lesson' && btn.dataset.nav === 'curriculum');
+                btn.className = isActive
+                    ? 'nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors bg-brand-lavenderSoft dark:bg-purple-900/40 text-brand-primary dark:text-purple-200'
+                    : 'nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-brand-muted dark:text-brand-darkMuted hover:bg-purple-50 dark:hover:bg-brand-darkBorder/60';
+            });
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const app = document.getElementById('app');
+            if (view === 'dashboard') app.innerHTML = renderDashboard();
+            else if (view === 'curriculum') app.innerHTML = renderCurriculum();
+            else if (view === 'lesson') app.innerHTML = renderLesson(lessonId);
+            else if (view === 'glossary') { app.innerHTML = renderGlossary(); filterGlossary(); }
+            else if (view === 'abbreviations') { app.innerHTML = renderAbbreviations(); filterAbbr(); }
+            else if (view === 'formulas') { app.innerHTML = renderFormulas(); filterFormulas(activeFormulaCat); }
+            else if (view === 'calculators') { app.innerHTML = renderCalculators(); calcAll(); }
+            else if (view === 'quiz') app.innerHTML = renderQuiz();
+        }
+
+        // ==========================================
+        // 7. VİEW RENDER FUNKSİYALARI
+        // ==========================================
+        function renderDashboard() {
+            const total = totalLessonsCount();
+            const done = completedLessons.length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+
+            return `
+            <div class="fade-in space-y-8">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-primaryDark via-brand-primary to-[#67489E] text-white p-8 sm:p-10 shadow-sm">
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-medium text-purple-100 mb-4">Azərbaycan dilində Maliyyə & İnvestisiya Akademiyası</span>
+                        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">FinAcademy-yə xoş gəlmisiniz</h2>
+                        <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed mb-6">${curriculumData.length} modul, ${total} dərs, ${glossaryData.length} termin, ${abbreviationsData.length} qısaltma, ${formulasData.length} düstur və interaktiv kalkulyatorlarla maliyyə savadlılığınızı peşəkar səviyyəyə qaldırın.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="navigate('curriculum')" class="px-5 py-2.5 rounded-xl bg-white text-brand-primaryDark font-semibold text-sm hover:bg-purple-50 transition">Dərslərə başla</button>
+                            <button onclick="navigate('abbreviations')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium text-sm transition">Qısaltmalara bax</button>
+                            <button onclick="navigate('calculators')" class="px-5 py-2.5 rounded-xl bg-brand-gold/90 hover:bg-brand-gold text-brand-primaryDark font-semibold text-sm transition">Kalkulyatorlar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder">
+                        <p class="text-xs text-brand-muted dark:text-brand-darkMuted mb-1">Modullar</p>
+                        <p class="text-2xl font-bold text-brand-primaryDark dark:text-white">${curriculumData.length} Modul</p>
+                    </div>
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder">
+                        <p class="text-xs text-brand-muted dark:text-brand-darkMuted mb-1">Dərslər</p>
+                        <p class="text-2xl font-bold text-brand-primary dark:text-purple-300">${done} / ${total}</p>
+                    </div>
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder">
+                        <p class="text-xs text-brand-muted dark:text-brand-darkMuted mb-1">Lüğət</p>
+                        <p class="text-2xl font-bold text-brand-primaryDark dark:text-white">${glossaryData.length} Termin</p>
+                    </div>
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder">
+                        <p class="text-xs text-brand-muted dark:text-brand-darkMuted mb-1">Düsturlar</p>
+                        <p class="text-2xl font-bold text-brand-gold">${formulasData.length} Düstur</p>
+                    </div>
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder col-span-2 sm:col-span-1">
+                        <p class="text-xs text-brand-muted dark:text-brand-darkMuted mb-1">Qısaltmalar</p>
+                        <p class="text-2xl font-bold text-brand-primaryDark dark:text-white">${abbreviationsData.length} Qısaltma</p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-semibold text-brand-primaryDark dark:text-white">Tədris İrəliləyişiniz</h3>
+                        <span class="text-sm font-bold text-brand-primary dark:text-purple-300">${pct}%</span>
+                    </div>
+                    <div class="w-full h-3 bg-brand-lavenderSoft dark:bg-brand-darkBorder rounded-full overflow-hidden">
+                        <div class="h-3 bg-gradient-to-r from-brand-primary to-brand-lavender rounded-full transition-all duration-500" style="width:${pct}%"></div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${curriculumData.map(m => {
+                        const mDone = m.lessons.filter(l => completedLessons.includes(l.id)).length;
+                        return `
+                        <div onclick="navigate('lesson', '${m.lessons[0].id}')" class="cursor-pointer group bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100/80 dark:border-brand-darkBorder hover:border-brand-lavender transition">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] font-semibold uppercase px-2.5 py-1 rounded-lg bg-brand-lavenderSoft dark:bg-brand-darkBorder text-brand-primary dark:text-purple-200">${escapeHTML(m.number)}</span>
+                                <span class="text-xs text-brand-muted dark:text-brand-darkMuted">${mDone}/${m.lessons.length} dərs</span>
+                            </div>
+                            <h4 class="font-semibold text-brand-primaryDark dark:text-white group-hover:text-brand-primary transition mb-1.5">${escapeHTML(m.title)}</h4>
+                            <p class="text-xs text-brand-muted dark:text-brand-darkMuted">${escapeHTML(m.description)}</p>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>`;
+        }
+
+        function renderCurriculum() {
+            return `
+            <div class="fade-in space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">Dərslər və Mövzular</h2>
+                    <p class="text-sm text-brand-muted dark:text-brand-darkMuted">${curriculumData.length} modul üzrə cəmi ${totalLessonsCount()} ətraflı dərs.</p>
+                </div>
+                <div class="space-y-6">
+                    ${curriculumData.map(m => `
+                    <div class="bg-brand-card dark:bg-brand-darkCard rounded-2xl border border-purple-100 dark:border-brand-darkBorder overflow-hidden">
+                        <div class="p-6 border-b border-purple-50 dark:border-brand-darkBorder bg-purple-50/40 dark:bg-brand-darkBorder/20">
+                            <span class="text-xs font-semibold text-brand-primary dark:text-purple-300 uppercase">${escapeHTML(m.number)}</span>
+                            <h3 class="text-lg font-bold text-brand-primaryDark dark:text-white mt-1">${escapeHTML(m.title)}</h3>
+                            <p class="text-sm text-brand-muted dark:text-brand-darkMuted mt-1">${escapeHTML(m.description)}</p>
+                        </div>
+                        <div class="divide-y divide-purple-50 dark:divide-brand-darkBorder">
+                            ${m.lessons.map(l => {
+                                const isDone = completedLessons.includes(l.id);
+                                return `
+                                <div onclick="navigate('lesson', '${l.id}')" class="p-4 sm:px-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-brand-bg dark:hover:bg-brand-darkBorder/40 transition">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${isDone ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-brand-lavenderSoft dark:bg-brand-darkBorder text-brand-primary dark:text-purple-200'}">
+                                            ${isDone ? '✓' : '•'}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h4 class="text-sm font-semibold text-brand-primaryDark dark:text-white truncate">${escapeHTML(l.title)}</h4>
+                                            <p class="text-xs text-brand-muted dark:text-brand-darkMuted">${escapeHTML(l.readTime)}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-medium px-3 py-1.5 rounded-lg shrink-0 ${isDone ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-brand-bg dark:bg-brand-darkBg text-brand-primary dark:text-purple-300'}">${isDone ? 'Tamamlandı' : 'Oxu →'}</span>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>`).join('')}
+                </div>
+            </div>`;
+        }
+
+        function renderLesson(id) {
+            const flat = [];
+            curriculumData.forEach(m => m.lessons.forEach(l => flat.push({ ...l, moduleTitle: m.title, moduleNum: m.number })));
+            const idx = flat.findIndex(l => l.id === id);
+            if (idx === -1) return renderCurriculum();
+            const lesson = flat[idx];
+            const prev = flat[idx - 1];
+            const next = flat[idx + 1];
+            const isDone = completedLessons.includes(lesson.id);
+
+            return `
+            <div class="fade-in max-w-3xl mx-auto space-y-6">
+                <button onclick="navigate('curriculum')" class="text-sm text-brand-muted hover:text-brand-primary">← Bütün dərslərə qayıt</button>
+                <article class="bg-brand-card dark:bg-brand-darkCard rounded-3xl border border-purple-100 dark:border-brand-darkBorder p-6 sm:p-10">
+                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-brand-lavenderSoft dark:bg-brand-darkBorder text-brand-primary dark:text-purple-200 mb-4">${escapeHTML(lesson.moduleNum)}: ${escapeHTML(lesson.moduleTitle)}</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-brand-primaryDark dark:text-white mb-6">${escapeHTML(lesson.title)}</h2>
+                    <div class="text-[15px] leading-relaxed text-brand-text dark:text-brand-darkText/90">${lesson.content}</div>
+                    <p class="mt-8 pt-6 border-t border-purple-50 dark:border-brand-darkBorder text-xs text-brand-muted"><strong>Mənbə:</strong> ${escapeHTML(lesson.source)}</p>
+                    <div class="mt-6">
+                        <button onclick="toggleComplete('${lesson.id}')" class="px-6 py-3 rounded-xl font-semibold text-sm transition ${isDone ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-brand-primary text-white hover:bg-brand-primaryDark'}">
+                            ${isDone ? 'Tamamlanıb ✓' : 'Tamamlandı olaraq işarələ'}
+                        </button>
+                    </div>
+                </article>
+                <div class="flex justify-between gap-4">
+                    ${prev ? `<button onclick="navigate('lesson', '${prev.id}')" class="px-4 py-3 rounded-xl bg-brand-card dark:bg-brand-darkCard border border-purple-100 dark:border-brand-darkBorder text-sm font-medium">← Əvvəlki dərs</button>` : '<div></div>'}
+                    ${next ? `<button onclick="navigate('lesson', '${next.id}')" class="px-4 py-3 rounded-xl bg-brand-card dark:bg-brand-darkCard border border-purple-100 dark:border-brand-darkBorder text-sm font-medium">Növbəti dərs →</button>` : '<div></div>'}
+                </div>
+            </div>`;
+        }
+
+        function toggleComplete(id) {
+            const idx = completedLessons.indexOf(id);
+            if (idx === -1) { completedLessons.push(id); showToast('Dərs tamamlandı kimi qeyd edildi!'); }
+            else { completedLessons.splice(idx, 1); showToast('Dərs tamamlanmamış olaraq yeniləndi.'); }
+            safeSetStorage('fin_completed_v2', completedLessons);
+            updateProgressUI();
+            navigate('lesson', id);
+        }
+
+        function renderGlossary() {
+            const cats = ['Hamısı', ...new Set(glossaryData.map(g => g.cat))];
+            return `
+            <div class="fade-in space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">Maliyyə Terminləri Lüğəti</h2>
+                    <p class="text-sm text-brand-muted dark:text-brand-darkMuted">Cəmi ${glossaryData.length} əsas termin — ingiliscə qarşılıqları ilə.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="glossarySearch" maxlength="80" oninput="filterGlossary()" type="text" placeholder="Termin axtar (məs: Hedcinq, Opsion, Beta)..." class="flex-1 px-4 py-2.5 rounded-xl bg-brand-card dark:bg-brand-darkCard border border-purple-100 dark:border-brand-darkBorder text-sm focus:outline-none focus:border-brand-primary">
+                    <select id="glossaryCat" onchange="filterGlossary()" class="px-4 py-2.5 rounded-xl bg-brand-card dark:bg-brand-darkCard border border-purple-100 dark:border-brand-darkBorder text-sm">
+                        ${cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('')}
+                    </select>
+                </div>
+                <div id="glossaryList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>`;
+        }
+
+        function filterGlossary() {
+            const q = (document.getElementById('glossarySearch')?.value || '').trim().toLowerCase();
+            const cat = document.getElementById('glossaryCat')?.value || 'Hamısı';
+            const filtered = glossaryData.filter(g => (cat === 'Hamısı' || g.cat === cat) && (g.term.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)));
+            document.getElementById('glossaryList').innerHTML = filtered.map(g => `
+                <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100 dark:border-brand-darkBorder">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-primaryDark dark:text-white">${escapeHTML(g.term)}</h4>
+                            <span class="text-[11px] text-brand-muted">${escapeHTML(g.en)}</span>
+                        </div>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-lavenderSoft dark:bg-brand-darkBorder text-brand-primary dark:text-purple-200">${escapeHTML(g.cat)}</span>
+                    </div>
+                    <p class="text-xs text-brand-text dark:text-brand-darkText/90 leading-relaxed">${escapeHTML(g.def)}</p>
+                </div>`).join('') || `<p class="text-sm text-brand-muted col-span-3 py-8 text-center">Nəticə tapılmadı.</p>`;
+        }
+
+        function renderAbbreviations() {
+            return `
+            <div class="fade-in space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">Qısaltmalar (Abreviaturalar)</h2>
+                    <p class="text-sm text-brand-muted dark:text-brand-darkMuted">ROI, ROE, EBITDA, WACC və digər ${abbreviationsData.length} vacib maliyyə qısaltması.</p>
+                </div>
+                <input id="abbrSearch" maxlength="80" oninput="filterAbbr()" type="text" placeholder="Qısaltma axtar (məs: ROI, EBITDA, EPS, CAGR)..." class="w-full px-4 py-2.5 rounded-xl bg-brand-card dark:bg-brand-darkCard border border-purple-100 dark:border-brand-darkBorder text-sm focus:outline-none focus:border-brand-primary">
+                <div id="abbrList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>`;
+        }
+
+        function filterAbbr() {
+            const q = (document.getElementById('abbrSearch')?.value || '').trim().toLowerCase();
+            const filtered = abbreviationsData.filter(a => a.abbr.toLowerCase().includes(q) || a.full.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+            document.getElementById('abbrList').innerHTML = filtered.map(a => `
+                <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100 dark:border-brand-darkBorder flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-lg font-bold text-brand-primary dark:text-purple-300">${escapeHTML(a.abbr)}</span>
+                        <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                    </div>
+                    <p class="text-[11px] font-medium text-brand-muted dark:text-brand-darkMuted mb-2">${escapeHTML(a.full)}</p>
+                    <p class="text-xs text-brand-text dark:text-brand-darkText/90 mb-3 flex-1">${escapeHTML(a.desc)}</p>
+                    <p class="text-[11px] text-brand-primaryDark dark:text-purple-200 bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 px-3 py-2 rounded-lg"><strong>Misal:</strong> ${escapeHTML(a.ex)}</p>
+                </div>`).join('') || `<p class="text-sm text-brand-muted col-span-3 py-8 text-center">Nəticə tapılmadı.</p>`;
+        }
+
+        function renderFormulas() {
+            const cats = ['Hamısı', 'Gəlirlilik', 'Dəyərləndirmə', 'Likvidlik & Borc', 'Risk & Portfel', 'Pulun Zaman Dəyəri', 'İstiqrazlar'];
+            return `
+            <div class="fade-in space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">Maliyyə Düsturları (${formulasData.length})</h2>
+                    <p class="text-sm text-brand-muted dark:text-brand-darkMuted">Kateqoriyaya görə süzgəcdən keçirin — hər düsturun altında dəyişənlərin tam açıqlaması verilib.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    ${cats.map(c => `<button onclick="filterFormulas('${c}')" data-fcat="${c}" class="fcat-btn px-4 py-2 rounded-xl text-xs font-semibold transition border border-purple-100 dark:border-brand-darkBorder">${c}</button>`).join('')}
+                </div>
+                <div id="formulasList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>`;
+        }
+
+        function filterFormulas(cat) {
+            activeFormulaCat = cat;
+            document.querySelectorAll('.fcat-btn').forEach(btn => {
+                btn.className = btn.dataset.fcat === cat
+                    ? 'fcat-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-brand-primary text-white border border-brand-primary'
+                    : 'fcat-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-brand-card dark:bg-brand-darkCard text-brand-muted dark:text-brand-darkMuted border border-purple-100 dark:border-brand-darkBorder hover:border-brand-lavender';
+            });
+            const list = cat === 'Hamısı' ? formulasData : formulasData.filter(f => f.cat === cat);
+            document.getElementById('formulasList').innerHTML = list.map(f => `
+                <div class="bg-brand-card dark:bg-brand-darkCard p-5 rounded-2xl border border-purple-100 dark:border-brand-darkBorder flex flex-col">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-brand-gold mb-1">${escapeHTML(f.cat)}</span>
+                    <h4 class="font-bold text-sm text-brand-primaryDark dark:text-white mb-3">${escapeHTML(f.name)}</h4>
+                    <div class="formula-box text-center py-3 px-2 rounded-xl bg-purple-50 dark:bg-brand-darkBorder/50 text-brand-primary dark:text-purple-300 font-bold text-sm mb-3">${escapeHTML(f.formula)}</div>
+                    <p class="text-xs text-brand-text dark:text-brand-darkText/90 mb-3">${escapeHTML(f.desc)}</p>
+                    <div class="mt-auto bg-brand-bg dark:bg-brand-darkBg/70 rounded-xl p-3 border border-purple-100/70 dark:border-brand-darkBorder/70 space-y-1.5">
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-brand-muted dark:text-brand-darkMuted mb-1">Açıqlama (Dəyişənlər)</p>
+                        ${f.vars.map(([sym, meaning]) => `
+                            <div class="flex items-start gap-2 text-[11px] leading-snug">
+                                <span class="font-bold text-brand-primary dark:text-purple-300 shrink-0 min-w-[2.2rem]">${escapeHTML(sym)}</span>
+                                <span class="text-brand-muted dark:text-brand-darkMuted">= ${escapeHTML(meaning)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderCalculators() {
+            return `
+            <div class="fade-in space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">İnteraktiv Kalkulyatorlar</h2>
+                    <p class="text-sm text-brand-muted dark:text-brand-darkMuted">İnvestisiya və şirkət göstəricilərini real vaxtda hesablayın.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100 dark:border-brand-darkBorder">
+                        <h3 class="font-bold text-brand-primaryDark dark:text-white mb-4">Mürəkkəb Faiz (FV)</h3>
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div><label class="block text-[11px] text-brand-muted mb-1">İlkin (AZN)</label><input id="ci_p" type="number" value="5000" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">İllik (%)</label><input id="ci_r" type="number" value="10" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">İl sayı</label><input id="ci_n" type="number" value="15" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 flex justify-between items-center"><span class="text-xs font-medium">Gələcək Dəyər:</span><span id="ci_res" class="text-lg font-bold text-brand-primary dark:text-purple-300">-</span></div>
+                    </div>
+
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100 dark:border-brand-darkBorder">
+                        <h3 class="font-bold text-brand-primaryDark dark:text-white mb-4">Bugünkü Dəyər (PV)</h3>
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Gələcək (AZN)</label><input id="pv_fv" type="number" value="25000" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Diskont (%)</label><input id="pv_r" type="number" value="8" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">İl sayı</label><input id="pv_n" type="number" value="10" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 flex justify-between items-center"><span class="text-xs font-medium">Bugünkü Dəyər:</span><span id="pv_res" class="text-lg font-bold text-brand-primary dark:text-purple-300">-</span></div>
+                    </div>
+
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100 dark:border-brand-darkBorder">
+                        <h3 class="font-bold text-brand-primaryDark dark:text-white mb-4">CAPM (Gözlənilən Gəlirlilik)</h3>
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Risksiz Rf (%)</label><input id="capm_rf" type="number" value="4" step="0.5" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Beta (β)</label><input id="capm_b" type="number" value="1.2" step="0.1" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Bazar Rm (%)</label><input id="capm_rm" type="number" value="10" step="0.5" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 flex justify-between items-center"><span class="text-xs font-medium">Tələb olunan gəlir:</span><span id="capm_res" class="text-lg font-bold text-brand-primary dark:text-purple-300">-</span></div>
+                    </div>
+
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100 dark:border-brand-darkBorder">
+                        <h3 class="font-bold text-brand-primaryDark dark:text-white mb-4">ROI & ROE Kalkulyatoru</h3>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Yatırım / Kapital (AZN)</label><input id="roi_cost" type="number" value="10000" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                            <div><label class="block text-[11px] text-brand-muted mb-1">Son Dəyər / Mənfəət (AZN)</label><input id="roi_gain" type="number" value="12500" oninput="calcAll()" class="w-full px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 flex justify-between items-center"><span class="text-xs font-medium">ROI (%):</span><span id="roi_res" class="text-lg font-bold text-brand-primary dark:text-purple-300">-</span></div>
+                    </div>
+
+                    <div class="bg-brand-card dark:bg-brand-darkCard p-6 rounded-2xl border border-purple-100 dark:border-brand-darkBorder md:col-span-2">
+                        <h3 class="font-bold text-brand-primaryDark dark:text-white mb-4">72 Qaydası (Pulun İkiqat Artma Müddəti)</h3>
+                        <div class="flex flex-col sm:flex-row gap-4 items-center">
+                            <input id="r72_r" type="number" value="9" step="0.5" oninput="calcAll()" class="w-full sm:w-48 px-3 py-2 rounded-xl bg-brand-bg dark:bg-brand-darkBg border border-purple-100 dark:border-brand-darkBorder text-sm">
+                            <div class="flex-1 w-full p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 flex justify-between items-center"><span class="text-xs font-medium">İkiqat artma müddəti:</span><span id="r72_res" class="text-lg font-bold text-brand-primary dark:text-purple-300">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function calcAll() {
+            try {
+                const p = Math.max(0, Number(document.getElementById('ci_p').value) || 0);
+                const r = (Number(document.getElementById('ci_r').value) || 0) / 100;
+                const n = Math.min(200, Math.max(0, Number(document.getElementById('ci_n').value) || 0));
+                const fvVal = p * Math.pow(1 + r, n);
+                document.getElementById('ci_res').textContent = Number.isFinite(fvVal) ? fvVal.toLocaleString('az-AZ', { maximumFractionDigits: 0 }) + ' AZN' : '—';
+
+                const fv = Math.max(0, Number(document.getElementById('pv_fv').value) || 0);
+                const pr = (Number(document.getElementById('pv_r').value) || 0) / 100;
+                const pn = Math.min(200, Math.max(0, Number(document.getElementById('pv_n').value) || 0));
+                const pvVal = (1 + pr) === 0 ? 0 : fv / Math.pow(1 + pr, pn);
+                document.getElementById('pv_res').textContent = Number.isFinite(pvVal) ? pvVal.toLocaleString('az-AZ', { maximumFractionDigits: 0 }) + ' AZN' : '—';
+
+                const rf = Number(document.getElementById('capm_rf').value) || 0;
+                const b = Number(document.getElementById('capm_b').value) || 0;
+                const rm = Number(document.getElementById('capm_rm').value) || 0;
+                document.getElementById('capm_res').textContent = (rf + b * (rm - rf)).toFixed(2) + ' %';
+
+                const cost = Number(document.getElementById('roi_cost').value) || 0;
+                const gain = Number(document.getElementById('roi_gain').value) || 0;
+                document.getElementById('roi_res').textContent = cost !== 0 ? (((gain - cost) / cost) * 100).toFixed(2) + ' %' : '0.00 %';
+
+                const rr = Number(document.getElementById('r72_r').value) || 0;
+                document.getElementById('r72_res').textContent = rr > 0 ? (72 / rr).toFixed(1) + ' il' : '—';
+            } catch (err) {
+                // Xəta olduqda təhlükəsiz nəticə
+            }
+        }
+
+        function renderQuiz() {
+            if (quizState.finished) {
+                return `
+                <div class="fade-in max-w-xl mx-auto bg-brand-card dark:bg-brand-darkCard p-8 rounded-3xl border border-purple-100 dark:border-brand-darkBorder text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brand-lavenderSoft dark:bg-brand-darkBorder flex items-center justify-center text-brand-primary dark:text-purple-300 text-2xl font-bold">${quizState.score}/${quizData.length}</div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white">Test tamamlandı!</h2>
+                    <p class="text-sm text-brand-muted">Siz ${quizData.length} sualdan ${quizState.score} suala düzgün cavab verdiniz.</p>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primaryDark transition">Yenidən başla</button>
+                </div>`;
+            }
+            const q = quizData[quizState.index];
+            return `
+            <div class="fade-in max-w-2xl mx-auto space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-brand-primaryDark dark:text-white mb-1">Bilik Yoxlaması</h2>
+                    <p class="text-sm text-brand-muted">Sual ${quizState.index + 1} / ${quizData.length}</p>
+                </div>
+                <div class="bg-brand-card dark:bg-brand-darkCard p-6 sm:p-8 rounded-3xl border border-purple-100 dark:border-brand-darkBorder">
+                    <h3 class="text-lg font-semibold text-brand-primaryDark dark:text-white mb-6">${escapeHTML(q.q)}</h3>
+                    <div class="space-y-3" id="quizOptions">
+                        ${q.options.map((opt, i) => `<button onclick="answerQuiz(${i})" class="w-full text-left px-5 py-3.5 rounded-xl border border-purple-100 dark:border-brand-darkBorder hover:border-brand-primary text-sm font-medium transition">${escapeHTML(opt)}</button>`).join('')}
+                    </div>
+                    <div id="quizFeedback" class="mt-6 hidden"></div>
+                </div>
+            </div>`;
+        }
+
+        function answerQuiz(choice) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            const q = quizData[quizState.index];
+            document.querySelectorAll('#quizOptions button').forEach((b, i) => {
+                b.disabled = true;
+                if (i === q.answer) b.className = 'w-full text-left px-5 py-3.5 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 text-sm font-semibold';
+                else if (i === choice) b.className = 'w-full text-left px-5 py-3.5 rounded-xl border border-rose-400 bg-rose-50 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200 text-sm font-medium';
+            });
+            if (choice === q.answer) quizState.score++;
+            const fb = document.getElementById('quizFeedback');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<div class="p-4 rounded-xl bg-brand-lavenderSoft dark:bg-brand-darkBorder/60 text-sm mb-4"><strong>İzah:</strong> ${escapeHTML(q.exp)}</div><button onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-brand-primary text-white text-sm font-semibold">${quizState.index + 1 < quizData.length ? 'Növbəti sual →' : 'Nəticəyə bax'}</button>`;
+        }
+
+        function nextQuestion() {
+            quizState.answered = false;
+            if (quizState.index + 1 < quizData.length) quizState.index++;
+            else quizState.finished = true;
+            document.getElementById('app').innerHTML = renderQuiz();
+        }
+
+        function resetQuiz() {
+            quizState = { index: 0, score: 0, answered: false, finished: false };
+            document.getElementById('app').innerHTML = renderQuiz();
+        }
+
+        window.onload = function () {
+            try {
+                if (localStorage.getItem('fin_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.getElementById('themeLabel').textContent = 'Gündüz rejimi';
+                }
+            } catch (e) {}
+            updateProgressUI();
+            navigate('dashboard');
+        };
+    </script>
+</body>
+</html>
